@@ -1,0 +1,21 @@
+{
+  "name": "resume-builder-v2",
+  "version": "1.0.0",
+  "description": "Elegant full-stack resume builder with JWT login, saved resumes, AI suggestions, templates, and print/PDF export.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "resume",
+    "builder",
+    "jwt",
+    "portfolio"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

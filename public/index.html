@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Builder V2</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">RB</div>
+          <div>
+            <h1>Resume Builder</h1>
+            <p>Professional resumes in real time</p>
+          </div>
+        </div>
+
+        <section id="authPanel" class="panel auth-panel">
+          <div class="panel-title">
+            <h2>Account</h2>
+            <button id="toggleAuth" type="button">Login</button>
+          </div>
+          <form id="authForm">
+            <label id="nameWrap">
+              Name
+              <input id="authName" type="text" autocomplete="name" placeholder="Your name" />
+            </label>
+            <label>
+              Email
+              <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+            </label>
+            <label>
+              Password
+              <input id="authPassword" type="password" autocomplete="current-password" placeholder="Minimum 6 characters" required />
+            </label>
+            <button class="primary full" type="submit">Create Account</button>
+          </form>
+          <p id="authMessage" class="message"></p>
+        </section>
+
+        <section id="userPanel" class="panel user-panel hidden">
+          <div class="panel-title">
+            <div>
+              <h2 id="helloUser">Welcome</h2>
+              <p>Save and manage your resumes</p>
+            </div>
+            <button id="logoutBtn" type="button">Logout</button>
+          </div>
+          <button id="newResumeBtn" class="primary full" type="button">New Resume</button>
+          <div id="savedList" class="saved-list"></div>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Live Editor</p>
+            <h2 id="resumeNameLabel">Untitled Resume</h2>
+          </div>
+          <div class="actions">
+            <button id="saveBtn" type="button">Save</button>
+            <button id="printBtn" type="button">Print</button>
+            <button id="pdfBtn" class="primary" type="button">PDF</button>
+          </div>
+        </header>
+
+        <div class="content-grid">
+          <form id="resumeForm" class="editor">
+            <section class="editor-section">
+              <div class="section-head">
+                <h3>Template</h3>
+                <span>Choose a visual style</span>
+              </div>
+              <div id="templatePicker" class="template-picker"></div>
+            </section>
+
+            <section class="editor-section">
+              <div class="section-head">
+                <h3>Basics</h3>
+                <span>Your public profile</span>
+              </div>
+              <label>
+                Resume Title
+                <input data-field="title" type="text" placeholder="Frontend Developer Resume" />
+              </label>
+              <div class="two">
+                <label>
+                  Full Name
+                  <input data-field="name" type="text" placeholder="Aarav Sharma" />
+                </label>
+                <label>
+                  Target Role
+                  <input data-field="role" type="text" placeholder="Product Designer" />
+                </label>
+              </div>
+              <div class="two">
+                <label>
+                  Email
+                  <input data-field="email" type="email" placeholder="aarav@email.com" />
+                </label>
+                <label>
+                  Phone
+                  <input data-field="phone" type="text" placeholder="+91 98765 43210" />
+                </label>
+              </div>
+              <div class="two">
+                <label>
+                  Location
+                  <input data-field="location" type="text" placeholder="Mumbai, India" />
+                </label>
+                <label>
+                  Links
+                  <input data-field="links" type="text" placeholder="linkedin.com/in/aarav | portfolio.dev" />
+                </label>
+              </div>
+            </section>
+
+            <section class="editor-section">
+              <div class="section-head with-action">
+                <div>
+                  <h3>Summary</h3>
+                  <span>Short professional intro</span>
+                </div>
+                <button id="summaryAiBtn" type="button">AI Suggest</button>
+              </div>
+              <textarea data-field="summary" rows="5" placeholder="Write a crisp summary that matches the job you want."></textarea>
+              <div id="summarySuggestions" class="suggestions"></div>
+            </section>
+
+            <section class="editor-section">
+              <div class="section-head">
+                <h3>Skills</h3>
+                <span>Comma separated</span>
+              </div>
+              <textarea data-field="skills" rows="3" placeholder="JavaScript, React, Node.js, UI Design, Communication"></textarea>
+            </section>
+
+            <section class="editor-section">
+              <div class="section-head with-action">
+                <div>
+                  <h3>Experience</h3>
+                  <span>One role per block</span>
+                </div>
+                <button id="bulletAiBtn" type="button">AI Bullet</button>
+              </div>
+              <textarea data-field="experience" rows="9" placeholder="Company | Role | 2024 - Present&#10;- Built responsive dashboards for internal teams&#10;- Improved page speed and accessibility"></textarea>
+              <div id="bulletSuggestions" class="suggestions"></div>
+            </section>
+
+            <section class="editor-section">
+              <div class="section-head">
+                <h3>Education</h3>
+                <span>Degrees and certifications</span>
+              </div>
+              <textarea data-field="education" rows="5" placeholder="B.Tech Computer Science | XYZ University | 2024&#10;AWS Cloud Practitioner | 2025"></textarea>
+            </section>
+
+            <section class="editor-section">
+              <div class="section-head">
+                <h3>Projects</h3>
+                <span>Optional but powerful</span>
+              </div>
+              <textarea data-field="projects" rows="6" placeholder="Resume Builder | Node.js, JavaScript&#10;- Created a real-time resume editor with login and PDF export"></textarea>
+            </section>
+          </form>
+
+          <section class="preview-wrap">
+            <div id="resumePreview" class="resume-preview"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
